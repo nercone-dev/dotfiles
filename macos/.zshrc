@@ -77,4 +77,11 @@ export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$HOME/.docker/bin:$PATH"
 
 # path: android
-export PATH="$HOME/Library/Android/sdk/platform-tools:$PATH"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+
+export PATH="$ANDROID_HOME/tools:$PATH"
+export PATH="$ANDROID_HOME/tools/bin:$PATH"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+
+# path: opencode
+export PATH="$HOME/.opencode/bin:$PATH"

@@ -62,3 +62,6 @@ export PATH="$HOME/.local/sbin:$PATH"
 
 # path: cargo
 export PATH="$HOME/.cargo/bin:$PATH"
+
+# path: opencode
+export PATH="$HOME/.opencode/bin:$PATH"
