@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+
+import re
+import secrets
+import string
+
+LETTERS = string.ascii_letters
+ALNUM = string.ascii_letters + string.digits
+
+PATTERN = re.compile(r"[A-Za-z0-9]{8}-[A-Za-z0-9]{4}-[A-Za-z0-9]{10}-[A-Za-z]{2}")
+
+def pick(alphabet: str, n: int) -> str:
+    return "".join(secrets.choice(alphabet) for _ in range(n))
+
+def generate() -> str:
+    return "-".join((
+        pick(ALNUM, 8),
+        pick(ALNUM, 4),
+        pick(ALNUM, 10),
+        pick(LETTERS, 2),
+    ))
+
+def validate(s: str) -> bool:
+    return isinstance(s, str) and PATTERN.fullmatch(s) is not None
+
+if __name__ == "__main__":
+    print(generate())

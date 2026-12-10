@@ -132,6 +132,12 @@ mkdir -p ~/.claude
 ln -s /Users/nercone/.agents/AGENTS.md /Users/nercone/.claude/CLAUDE.md
 
 
+section_start "tools"
+
+mkdir -p $HOME/.local/bin
+/bin/cp tools/* $HOME/.local/bin/
+
+
 section_start "zsh"
 
 /bin/cp $HOME/.zshrc $HOME/.zshrc.bak
