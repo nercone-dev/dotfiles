@@ -29,6 +29,8 @@ sudo /usr/bin/dnf install -y zip tar xz gzip 7zip woff2 woff2-tools libjxl-utils
 sudo /usr/bin/dnf install -y firefox thunderbird # Firefox!!!
 sudo /usr/bin/dnf install -y w3m elinks
 
+sudo /usr/bin/dnf install -y agda
+
 sudo /usr/bin/dnf install -y tuned
 sudo /usr/bin/systemctl enable --now tuned
 
@@ -37,7 +39,7 @@ sudo /usr/bin/systemctl enable --now tuned
 
 section_start "homebrew"
 
-NONINTERACTIVE=1 /bin/bash -c "$(/usr/bin/curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+NONINTERACTIVE=1 /bin/bash -c "$(/usr/bin/curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 /home/linuxbrew/.linuxbrew/bin/brew install -y curl tree htop btop fastfetch ipatool qemu wakeonlan ffmpeg
 
@@ -51,6 +53,8 @@ NONINTERACTIVE=1 /bin/bash -c "$(/usr/bin/curl -fsSL https://raw.githubuserconte
 
 /home/linuxbrew/.linuxbrew/bin/brew install -y w3m felinks chawan
 
+/home/linuxbrew/.linuxbrew/bin/brew install -y agda
+
 
 section_start "openjdk"
 
@@ -59,12 +63,12 @@ sudo /usr/bin/dnf install -y java-1.8.0-openjdk-devel java-11-openjdk-devel java
 
 section_start "oh-my-zsh"
 
-/bin/sh -c "$(/usr/bin/curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+/bin/sh -c "$(/usr/bin/curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 
 
 section_start "rust"
 
-/usr/bin/curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | /bin/sh -s -- -y
+/usr/bin/curl --proto '=https' --tlsv1.2 --proto '=https' --tlsv1.2 -fsSLf https://sh.rustup.rs | /bin/sh -s -- -y
 
 "$HOME/.cargo/bin/rustup" target add aarch64-apple-darwin
 "$HOME/.cargo/bin/rustup" target add aarch64-apple-ios
@@ -91,7 +95,7 @@ section_start "rust"
 
 section_start "uv"
 
-/usr/bin/curl -LsSf https://astral.sh/uv/install.sh | /bin/sh
+/usr/bin/curl --proto '=https' --tlsv1.2 -fsSL https://astral.sh/uv/install.sh | /bin/sh
 
 "$HOME/.local/bin/uv" python install 3.8
 "$HOME/.local/bin/uv" python install 3.9
@@ -143,11 +147,16 @@ git config --global pull.rebase "true"
 git config --global url."git@github.com:".insteadOf "https://github.com/"
 
 
+section_start "lean"
+
+curl --proto '=https' --tlsv1.2 -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
+
+
 section_start "fonts"
 
 NERCONE_FONTS_TMP="$(/usr/bin/mktemp -d -p /var/tmp)"
 for family in NerconeSans NerconeSerif NerconeMono; do
-    /usr/bin/curl -fsSL "https://github.com/nercone-dev/fonts/releases/latest/download/$family.tar.xz" -o "$NERCONE_FONTS_TMP/$family.tar.xz"
+    /usr/bin/curl --proto '=https' --tlsv1.2 -fSL "https://github.com/nercone-dev/fonts/releases/latest/download/$family.tar.xz" -o "$NERCONE_FONTS_TMP/$family.tar.xz"
     /usr/bin/tar -xJf "$NERCONE_FONTS_TMP/$family.tar.xz" -C "$NERCONE_FONTS_TMP" --wildcards '*/Desktop/TTF/*-Variable*.ttf'
 done
 sudo /usr/bin/install -d -m 755 /usr/local/share/fonts/nercone
@@ -177,7 +186,7 @@ sudo /usr/sbin/restorecon -R /usr/bin/bootvine /usr/lib/systemd/system/bootvine.
 section_start "agents.md"
 
 mkdir -p $HOME/.agents
-curl -Lo /Users/nercone/.agents/AGENTS.md https://gist.githubusercontent.com/nercone-dev/539b527efa7b9271e7b299de3826673d/raw/630c43073b746bd3ae3d9496f3a6a1ea5c4e8346/AGENTS.md
+curl --proto '=https' --tlsv1.2 -fSLo /Users/nercone/.agents/AGENTS.md https://gist.githubusercontent.com/nercone-dev/539b527efa7b9271e7b299de3826673d/raw/630c43073b746bd3ae3d9496f3a6a1ea5c4e8346/AGENTS.md
 
 mkdir -p $HOME/.claude
 ln -s /Users/nercone/.agents/AGENTS.md /Users/nercone/.claude/CLAUDE.md

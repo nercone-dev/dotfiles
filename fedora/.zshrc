@@ -65,3 +65,6 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 # path: opencode
 export PATH="$HOME/.opencode/bin:$PATH"
+
+# path: lean
+source $HOME/.elan/env
